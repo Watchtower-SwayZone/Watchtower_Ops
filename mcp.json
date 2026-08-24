@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "npx.cmd",
+      "args": [
+        "--yes",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {
+        "MEMORY_DB_PATH": "./.memory/memory.db"
+      }
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "mcp",
+        "gateway",
+        "run",
+        "--servers=github-official"
+      ]
+    },
+    "sqlite": {
+      "command": "docker",
+      "args": [
+        "mcp",
+        "gateway",
+        "run",
+        "--servers=SQLite"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+﻿Panel,Source file / script,Metric name or log
+Host CPU / RAM / Disk,watchtower-telegraf-win.conf or node exporter,"node_cpu_seconds_total, node_memory_MemAvailable_bytes, node_memory_MemTotal_bytes, node_filesystem_avail_bytes"
+PM2 Process Health,pm2 list output; watchtower-mcp-monitor.js,"exporter metric pm2_process_up{process=""chrome-mcp""}; pm2_restarts_total"
+Process CPU / Memory,pm2 or node exporter per-process metrics,"process_resident_memory_bytes{process=""chrome-mcp""}, process_cpu_seconds_total"
+MCP Latency,app metrics (instrumented) or watchtower-latency-monitor.sh,"http_request_duration_seconds_bucket{service=""mcp""} or custom histogram"
+Error Rate,app counters or logs,"http_requests_total{status=~""5.."",service=""mcp""} or Loki query `","'= ""ERROR""`"
+Recent Errors / Logs,".\\logs\\Watchtower_Log.json or Loki","Loki query `{job=""watchtower""}","'= ""ERROR""` or tail local file"

@@ -1,0 +1,25 @@
+{
+  "title": "Ghost Process Tree: Handle/RSS Correlation",
+  "type": "timeseries",
+  "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+  "targets": [
+    {
+      "query": "from(bucket: \"$env:INFLUX_BUCKET\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r[\"_measurement\"] == \"procstat\") |> filter(fn: (r) => r[\"process_name\"] == \"chrome.exe\" or r[\"process_name\"] == \"msedge.exe\") |> filter(fn: (r) => r[\"_field\"] == \"memory_rss\" or r[\"_field\"] == \"num_handles\") |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false) |> yield(name: \"mean\")",
+      "refId": "A"
+    }
+  ],
+  "fieldConfig": {
+    "defaults": {
+      "custom": { "axisPlacement": "auto" }
+    },
+    "overrides": [
+      {
+        "matcher": { "id": "byName", "options": "num_handles" },
+        "properties": [
+          { "id": "custom.axisPlacement", "value": "right" },
+          { "id": "color", "value": "red" }
+        ]
+      }
+    ]
+  }
+}

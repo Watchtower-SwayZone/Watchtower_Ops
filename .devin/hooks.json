@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "before_command": {
+      "python": [
+        "echo 'Activating Python environment...'",
+        "if (Test-Path .venv) { .venv\\Scripts\\Activate.ps1 } elseif (Test-Path .venv_v4) { .venv_v4\\Scripts\\Activate.ps1 }"
+      ],
+      "git": [
+        "echo 'Git operation about to execute...'"
+      ],
+      "docker": [
+        "echo 'Docker operation about to execute...'"
+      ]
+    },
+    "after_command": {
+      "python": [
+        "echo 'Python operation completed.'"
+      ],
+      "git": [
+        "echo 'Git operation completed.'"
+      ],
+      "docker": [
+        "echo 'Docker operation completed.'"
+      ]
+    },
+    "on_error": {
+      "default": [
+        "echo 'Error occurred. Check logs for details.'",
+        "if (Test-Path ./logs/error.log) { Get-Content ./logs/error.log -Tail 10 }"
+      ]
+    }
+  }
+}

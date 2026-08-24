@@ -1,0 +1,5 @@
+# 1. Target and terminate the specific ghost process holding Port 5050
+Stop-Process -Id (Get-NetTCPConnection -LocalPort 5050).OwningProcess -Force -ErrorAction SilentlyContinue
+
+# 2. Reignite the V4 backend engine
+& "D:\Watchtower_Ops\.venv_v4\Scripts\uvicorn.exe" intelligence_bridge:app --app-dir "D:\Watchtower_Ops" --host 127.0.0.1 --port 5050

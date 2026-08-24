@@ -1,0 +1,5 @@
+[2026-08-20 13:03:46] =========================================================
+[2026-08-20 13:03:47]    SWAYZONE WINDOWS OS OPTIMIZATION & DIAGNOSTIC UTILITY
+[2026-08-20 13:03:47] =========================================================
+[2026-08-20 13:03:47] [FAIL] Administrative privileges required to query/modify system thread parameters.
+[2026-08-20 13:03:47] [ACTION] Please relaunch this terminal as Administrator.

@@ -1,0 +1,50 @@
+﻿import sys
+import subprocess
+import time
+import os
+
+def wait_for_daemon(timeout=15.0):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            procs = subprocess.check_output(["tasklist"], universal_newlines=True)
+            if "node.exe" in procs:
+                return True
+        except Exception:
+            pass
+        time.sleep(0.25)
+    return False
+
+def normalize_enum(obj):
+    if isinstance(obj, dict):
+        for k, v in list(obj.items()):
+            if isinstance(v, dict) and "$enum" in v:
+                obj[k] = v["$enum"]
+            else:
+                normalize_enum(v)
+    elif isinstance(obj, list):
+        for item in obj:
+            normalize_enum(item)
+    return obj
+
+def main():
+    args = sys.argv[1:]
+    args = [a if a != "--experimentalGcFormat" else "--experimentalGcfFormat" for a in args]
+    try:
+        proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=os.getcwd())
+    except Exception as e:
+        print("Failed to start process:", e)
+        sys.exit(1)
+    if not wait_for_daemon(timeout=15.0):
+        print("Warning: daemon did not appear within timeout")
+    try:
+        for raw in proc.stdout:
+            line = raw.decode() if isinstance(raw, bytes) else raw
+            sys.stdout.write(line)
+    except Exception:
+        pass
+    proc.wait()
+    sys.exit(proc.returncode)
+
+if __name__ == "__main__":
+    main()

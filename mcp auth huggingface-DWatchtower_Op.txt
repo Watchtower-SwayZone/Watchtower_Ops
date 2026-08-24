@@ -1,0 +1,1 @@
+/mcp auth huggingface-"D:\Watchtower_Ops\Watchtower_Final_Baseline.csv"skills=

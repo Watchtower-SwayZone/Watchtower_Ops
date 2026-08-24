@@ -1,0 +1,10 @@
+﻿Panel,Purpose,Data Source,Priority,Size (grid)
+Host Overview,"CPU, RAM, Disk, Load",Prometheus / Telegraf,High,12x8
+PM2 Process Health,"Up/down, restarts, uptime",PM2 exporter or script → Prometheus,High,12x6
+Process CPU Memory,Per process CPU and memory,Prometheus node exporter or PM2 exporter,High,12x6
+MCP Latency,p50/p95/p99 request latency,Prometheus histogram or app metrics,High,12x6
+Error Rate,5xx error rate per service,Prometheus counter,High,12x6
+Recent Errors,Latest error log lines,Loki or tail logs,High,12x8
+Process Restarts,Restart count trend,Prometheus counter from PM2 exporter,Medium,12x4
+Disk and I/O,Disk usage and I/O wait,Prometheus node exporter,Medium,12x4
+Alerts Panel,Active alerts summary,Grafana alerts,High,12x4

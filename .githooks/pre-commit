@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""
+SwayZone Pre-Commit Dispatcher
+Delegates to the cross-platform Python secret scanner.
+"""
+import sys
+import subprocess
+import os
+
+# Get the git repository root
+git_root = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+hook_path = os.path.join(git_root, ".githooks", "pre_commit.py")
+
+# Execute the Python pre-commit hook
+result = subprocess.run([sys.executable, hook_path])
+
+sys.exit(result.returncode)

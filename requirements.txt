@@ -1,0 +1,6 @@
+discord.py==2.3.2
+aiohttp==3.9.3
+asyncpg==0.29.0
+fastapi==0.139.2
+uvicorn==0.51.0
+pydantic==2.13.4

@@ -1,0 +1,35 @@
+﻿{
+    "embeds":  [
+                   {
+                       "fields":  [
+                                      {
+                                          "value":  "• Metadata + compliance check\n• Endpoint + key validation\n• Pin 1-3 active research notebooks",
+                                          "name":  "Critical Path"
+                                      },
+                                      {
+                                          "value":  "• Workstation component compatibility\n• Apply hardware warnings from Sheets\n• Staging + deployment checks",
+                                          "name":  "Engineering"
+                                      },
+                                      {
+                                          "value":  "• Sweep Gemini notebooks for actions\n• Tag + categorize",
+                                          "name":  "OSINT"
+                                      },
+                                      {
+                                          "value":  "• Close duplicate tabs\n• Archive stale research",
+                                          "name":  "Workspace Hygiene"
+                                      },
+                                      {
+                                          "value":  "[MCP Discord App](https://discord.com/developers/applications/1538828281707499580/information)  •  [Gemini Notebook](https://notebook.google.com)",
+                                          "name":  "Quick Links"
+                                      }
+                                  ],
+                       "description":  "High-signal daily focus.",
+                       "color":  16753920,
+                       "footer":  {
+                                      "text":  "Pinned daily dashboard"
+                                  },
+                       "title":  "CULVER Daily Ops Dashboard",
+                       "url":  "https://discord.com/developers/applications/1538828281707499580/information"
+                   }
+               ]
+}

@@ -1,0 +1,16 @@
+National Library Service (NLS) Institutional Account:What you get: Ovenell Home can apply as an institution rather than an individual.The benefit: The federal government will issue multiple free physical talking-book playback machines and ongoing audio cartridges directly to the facility. This allows staff to place equipment in common areas or hand them directly to visually or physically impaired residents.
+----------------------------------------------------------------------------
+Color A Smile Facility Enrollment:What you get: Large envelopes of physical, colorful drawings created by nationwide volunteers mailed on a recurring basis.The benefit: These serve as instant, zero-cost physical decorations to brighten up individual resident rooms, communal dining tables, or bulletin boards.
+---------------------------------------------------------------------------------------------------------
+💰 The "Free Money" Grant (Washington Specific)DSHS Civil Money Penalty (CMP) Funds:What it is: Money collected from nursing home fines is redistributed as grants to facilities for "quality of life" projects.What you can get for free: Facilities often receive $2,500 - $5,000 grants to purchase:Robotic Pets (Joy for All cats/dogs).Tablets/iPads for resident video calls.Raised Garden Beds for wheelchair-accessible gardening.Action: Contact the Region 3 (Skagit) CMP coordinator to ask when the next "Communicative Technology" or "Enrichment" application cycle opens.
+----------------------------------------------------------------------------------
+🌻 Free Garden Therapy (Local & Delivered)Skagit County Master Gardeners:What they provide: They have a mission to educate. You can request a "Master Gardener Clinic" where volunteers come to your facility (for free) to help residents plant pots or advise on your courtyard garden.Uprising Seeds (Bellingham-based):The Ask: Since they are local (just north of you), draft a letter asking for "last season's seed packets" for a senior therapy garden. Seed companies often discard packets that "expire" but are still perfectly good for a facility garden.
+----------------------------------------------------------------------------------------------
+💰 The "Big Ticket" Grants (Active in WA)You don't need to invent a program; you just need to apply for these pre-approved vendors that DSHS is already funding.SilverKite Community Arts:What you get: A fully funded arts program. They provide professional teaching artists who come to your facility (or stream live) to lead watercolor, memoir writing, or improv classes for residents.Cost: $0 (Paid by CMP Grant).Eldergrow:What you get: A mobile sensory garden cart.The Service: They don't just drop off a plant; they send "Garden Educators" to your facility twice a month to run horticultural therapy sessions with the residents.Cost: $0 (Paid by CMP Grant).
+
+
+# Create backup parent if needed
+New-Item -ItemType Directory -Path "D:\Watchtower_Ops_backup" -Force | Out-Null
+
+# Robust copy excluding .git
+robocopy "D:\Watchtower_Ops" "D:\Watchtower_Ops_backup" /MIR /E /R:3 /W:5 /XD ".git" /NFL /NDL /NP /V

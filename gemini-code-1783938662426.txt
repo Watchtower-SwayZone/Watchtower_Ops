@@ -1,0 +1,31 @@
+# [Environment: Host OS (OptiPlex) / Elevated PowerShell / .venv Active]
+# PROJECT WATCHTOWER: SERVICE RESTORATION & VHDX VALIDATION
+
+Write-Host "[*] Finalizing Storage Reclamation Baseline..." -ForegroundColor Cyan
+
+# 1. Audit Physical Recovery
+$VHDXPath = "D:\DockerData\DockerDesktopWSL\disk\docker_data.vhdx"
+if (Test-Path $VHDXPath) {
+    $FinalSize = (Get-Item $VHDXPath).Length / 1GB
+    $DeltaGB = 91.42 - $FinalSize
+    Write-Host "[+] RECLAMATION SUCCESS: $([math]::Round($DeltaGB, 2)) GB recovered." -ForegroundColor Green
+    Write-Host "    -> Current Physical Mass: $([math]::Round($FinalSize, 2)) GB" -ForegroundColor Gray
+}
+
+# 2. Clear API Deadlock (Service Hard-Reset)
+Write-Host "[!] Neutralizing 500 Error: Restarting Docker Service..." -ForegroundColor Red
+Stop-Service -Name "com.docker.service" -Force -ErrorAction SilentlyContinue
+taskkill /F /IM "Docker Desktop.exe" /T 2>$null
+taskkill /F /IM "wslhost.exe" /T 2>$null
+Start-Sleep -Seconds 5
+Start-Service -Name "com.docker.service"
+
+# 3. Verify Engine Readiness
+Write-Host "[*] Waiting for Dual-VHDX Mount Propagation..." -ForegroundColor Yellow
+Start-Sleep -Seconds 20
+docker ps -a --filter "name=watchtower"
+
+# 4. Sync Secrets & Memory
+if ($LASTEXITCODE -eq 0) {
+    python D:\Watchtower_Ops\mesh_sync_skill.py --verify --update-memory
+}

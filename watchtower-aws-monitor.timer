@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Project Watchtower AWS Monitor every 15 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+Unit=watchtower-aws-monitor.service
+
+[Install]
+WantedBy=timers.target

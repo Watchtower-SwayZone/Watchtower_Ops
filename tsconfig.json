@@ -1,0 +1,46 @@
+{
+    "compilerOptions":  {
+                            "target":  "ES2022",
+                            "experimentalDecorators":  true,
+                            "useDefineForClassFields":  false,
+                            "module":  "ESNext",
+                            "lib":  [
+                                        "ES2022",
+                                        "DOM",
+                                        "DOM.Iterable"
+                                    ],
+                            "skipLibCheck":  true,
+                            "moduleResolution":  "bundler",
+                            "isolatedModules":  true,
+                            "moduleDetection":  "force",
+                            "allowJs":  true,
+                            "jsx":  "react-jsx",
+                            "paths":  {
+                                          "@/*":  [
+                                                      "./*"
+                                                  ]
+                                      },
+                            "allowImportingTsExtensions":  true,
+                            "noEmit":  true
+                        },
+    "exclude":  [
+                    "watchtower_react_gui",
+                    "node_modules",
+                    "**/node_modules",
+                    ".venv",
+                    ".venv_v4",
+                    "spiderfoot",
+                    "__pycache__",
+                    "Coral_Env",
+                    ".gemini",
+                    ".git",
+                    "grafana_data",
+                    "influxdb_data",
+                    "postgres_data",
+                    "chrome-devtools-mcp",
+                    "**/*_files",
+                    "**/*_sources*",
+                    "**/SwayZone*",
+                    "**/Notebook*"
+                ]
+}

@@ -1,0 +1,25 @@
+Recommended Role
+Role Name: API Keys Admin
+Role ID: roles/serviceusage.apiKeysAdmin
+Why this role: This is the most granular predefined role that provides full lifecycle management for API keys, including creating, listing, updating, and deleting them.
+How to get this permission
+Since you do not currently have the permission to grant roles to yourself, you will need to ask a Project IAM Admin or Project Owner to run the following command for you:
+
+gcloud projects add-iam-policy-binding getytwork \
+    --member="user:<YOUR_EMAIL_ADDRESS>" \
+    --role="roles/serviceusage.apiKeysAdmin"
+Generated code may be subject to license restrictions not shown here. Use code with care. Learn more 
+
+Alternative: Console Steps
+An administrator can also do this in the Google Cloud Console:
+
+Go to the IAM & Admin > IAM page.
+Locate your user account in the list and click the Edit (pencil) icon.
+Click Add Another Role.
+Search for and select API Keys Admin.
+Click Save.
+Important Security Note
+Once you have the permission, remember to always restrict your API keys (by HTTP referrer, IP address, or specific API) immediately after creation to prevent unauthorized usage and unexpected costs.
+
+Do you need help finding out who the Project Owners are so you can request this access?
+

@@ -1,0 +1,11 @@
+﻿File or folder,Role / Notes
+watchtower-grafana-dashboard.json (two copies),Existing Grafana dashboard(s). Good starting point — validate and import.
+watchtower-telegraf-.conf*,Telegraf agent configs — can feed InfluxDB/Prometheus metrics.
+mcp_wrapper.py / mcp_wrapper.py.bak,Wrapper for MCP processes; keep backup but reconcile differences.
+mcp_config.json / mcp_configuration.json / mcp.json,Multiple config files — consolidate to single canonical config.
+watchtower_sync.py,Zero bytes — either remove or restore from source control.
+pm2_prom_exporter.py (you created),Good idea; missing prometheus_client in venv.
+watchdog_service.log (4.5 MB),Large log — rotate/compress and add to Loki or filebeat for log ingestion.
+dashboard.py / dashboard_app.py / watchtower_gui.py / WatchtowerDashboard .tsx,Multiple UI implementations — pick one primary UI tech (Streamlit vs React) and archive the rest.
+watchtower-mcp-monitor.js / watchtower_mcp_cli.py,Monitoring scripts — consider converting to a single exporter or service.
+.env.grafana,Contains Grafana env settings — ensure secrets are not committed.

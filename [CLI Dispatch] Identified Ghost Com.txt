@@ -1,0 +1,1 @@
+[CLI Dispatch]: Identified "Ghost Command" execution error (user running old script version). Deployed direct-assignment surgical repair script. Awaiting SMB handshake telemetry from node SWAY-1. Ready to proceed to Persona Synthesis once the Fiber-Optic link is verified.

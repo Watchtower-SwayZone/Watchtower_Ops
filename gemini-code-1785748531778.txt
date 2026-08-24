@@ -1,0 +1,8 @@
+[wsl2]
+networkingMode=mirrored
+firewall=true                 # Enforces Windows Firewall rules on Linux traffic
+dnsTunneling=true             # Enhances DNS stability under shared interfaces
+
+[experimental]
+hostAddressLoopback=true      # REQUIRED: Bridges Linux 127.0.0.1 back to Windows host loopback
+ignoredPorts=3000,8080        # RESERVATION: Blinds WSL to these ports to prevent bind collisions

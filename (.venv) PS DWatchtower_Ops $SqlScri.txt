@@ -1,0 +1,11 @@
+(.venv) PS D:\Watchtower_Ops> $SqlScript | docker exec -i watchtower_recon_db psql -U postgres -d recon_data
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "postgres" does not exist
+(.venv) PS D:\Watchtower_Ops> Write-Host "[+] Migration dispatched to watchtower_recon_db." -ForegroundColor Green
+[+] Migration dispatched to watchtower_recon_db.
+(.venv) PS D:\Watchtower_Ops> docker exec -it watchtower_recon_db psql -U postgres -d recon_data -c "\dt"
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "postgres" does not exist
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug watchtower_recon_db
+    Learn more at https://docs.docker.com/go/debug-cli/
+(.venv) PS D:\Watchtower_Ops>

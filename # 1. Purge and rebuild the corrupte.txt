@@ -1,0 +1,10 @@
+# 1. Purge and rebuild the corrupted sandbox
+cd D:\Watchtower_Ops
+Remove-Item -Recurse -Force .venv
+python -m venv .venv
+
+# 2. Inject the modern SDK
+& ".\.venv\Scripts\python.exe" -m pip install google-genai python-dotenv
+
+# 3. Ignite the CLI
+& ".\.venv\Scripts\python.exe" "gemini_cli.py"

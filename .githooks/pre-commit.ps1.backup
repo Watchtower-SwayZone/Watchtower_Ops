@@ -1,0 +1,83 @@
+# ==============================================================================
+# SwayZone Command Center - Hardened Git Pre-Commit Hook (PowerShell)
+# Enforces secret scanning via regex patterns and path blacklists
+# ==============================================================================
+
+$ErrorActionPreference = "Stop"
+
+Write-Host "[*] Executing pre-commit secret inspection..." -ForegroundColor Yellow
+
+$ERRORS_FOUND = $false
+
+# Get staged files
+$STAGED_FILES = git diff --cached --name-only --diff-filter=ACM
+
+if ([string]::IsNullOrWhiteSpace($STAGED_FILES)) {
+    exit 0
+}
+
+# ------------------------------------------------------------------------------
+# TIER 1: RESTRICTED FILENAME & PATH CHECK
+# ------------------------------------------------------------------------------
+$FORBIDDEN_PATTERNS = @(
+    "\.env$",
+    "\.env\.",
+    ".*token.*\.txt$",
+    ".*\.pem$",
+    ".*\.key$",
+    "client_secret.*\.json$"
+)
+
+foreach ($file in $STAGED_FILES) {
+    foreach ($pattern in $FORBIDDEN_PATTERNS) {
+        if ($file -match $pattern) {
+            Write-Host "[!] SECURITY VIOLATION: Blocked path staged for commit: '$file'" -ForegroundColor Red
+            $ERRORS_FOUND = $true
+        }
+    }
+}
+
+# ------------------------------------------------------------------------------
+# TIER 2: HIGH-RISK REGEX PATTERN MATCHING ON STAGED DIFFS
+# ------------------------------------------------------------------------------
+$SECRET_PATTERNS = @(
+    "AIzaSy[A-Za-z0-9_-]{33}",
+    "MTQ0[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{6}\.[A-Za-z0-9_-]{27}",
+    "AKIA[0-9A-Z]{16}",
+    "-----BEGIN (RSA|OPENSSH|PRIVATE) KEY-----"
+)
+
+$DIFF_OUTPUT = git diff --cached -U0
+$ADDED_LINES = $DIFF_OUTPUT | Where-Object { $_ -match "^\+[^\+]" }
+
+foreach ($regex in $SECRET_PATTERNS) {
+    $MATCHING_LINES = $ADDED_LINES | Where-Object { $_ -match $regex }
+    if ($MATCHING_LINES) {
+        Write-Host "[!] CRITICAL: Staged diff matches signature pattern: '$regex'" -ForegroundColor Red
+        Write-Host "    Matched content preview:" -ForegroundColor Red
+        $MATCHING_LINES | Select-Object -First 3 | ForEach-Object { Write-Host "    $_" }
+        $ERRORS_FOUND = $true
+    }
+}
+
+# ------------------------------------------------------------------------------
+# TIER 3: TRUFFLEHOG FILE-SYSTEM SCANNER (STAGED BLOBS ONLY)
+# ------------------------------------------------------------------------------
+# TruffleHog scan disabled due to Windows compatibility issues
+# Can be re-enabled when proper Windows support is available
+# For now, rely on regex pattern matching (Tier 2)
+
+# ------------------------------------------------------------------------------
+# FINAL GATE DECISION
+# ------------------------------------------------------------------------------
+if ($ERRORS_FOUND) {
+    Write-Host "========================================================================" -ForegroundColor Red
+    Write-Host "[X] COMMIT REJECTED: Sensitive credentials or restricted files detected." -ForegroundColor Red
+    Write-Host "    1. Remove secret strings or unstage files: 'git reset HEAD <file>'" -ForegroundColor Red
+    Write-Host "    2. Add credential paths to .gitignore" -ForegroundColor Red
+    Write-Host "========================================================================" -ForegroundColor Red
+    exit 1
+}
+
+Write-Host "[+] Pre-commit security verification passed." -ForegroundColor Green
+exit 0

@@ -1,0 +1,42 @@
+services:
+  api_bridge:
+    build: .
+    container_name: swayzone_api_listener
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    volumes:
+      - .:/app
+    user: "root"
+    command: sh -c "pip install --default-timeout=100 fastapi uvicorn pydantic && python mcp_boundary_listener.py"
+
+  c2_bridge:
+    build: .
+    container_name: swayzone_c2_isolated
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - BRIDGE_URL=http://api_bridge:8001/rpc
+    depends_on:
+      - api_bridge
+    volumes:
+      - .:/app
+      - shared_logs:/var/log/discord-bot
+    user: "root"
+    command: sh -c "pip install --default-timeout=100 aiohttp discord.py && python discord_bot.py"
+
+  dashboard:
+    build: .
+    container_name: swayzone_streamlit_dashboard
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+      - shared_logs:/var/log/discord-bot
+    user: "root"
+    command: sh -c "pip install --default-timeout=100 streamlit && streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0"
+
+volumes:
+  shared_logs:

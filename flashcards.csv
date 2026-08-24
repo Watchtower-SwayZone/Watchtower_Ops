@@ -1,0 +1,70 @@
+"In the context of PowerShell and CIM/WMI, identify the three distinct architectural layers of the conceptual model.","PowerShell cmdlet surface, PowerShell management APIs/wrappers, and the CIM/WMI provider and schema."
+What describes the 'structural discrepancy' in the PowerShell-to-CIM/WMI stack?,The mismatch between cmdlet parameters (Layer 1) and CIM/WMI properties or methods (Layer 3).
+What is the primary role of the PowerShell management API/wrapper layer?,"It translates cmdlet parameters into CIM operations, WMI operations, or Native Win32/.NET APIs."
+How does the PowerShell parameter binding pipeline handle credential conversion?,It converts PSCredential objects into the underlying credential representation required by the management API.
+Identify the discrepancy type when a cmdlet's '-ComputerName' parameter is used to create a session rather than mapping to an instance property.,Synthetic parameter (no direct property).
+What common type conversion occurs when a PowerShell string parameter maps to a CIM enumeration property?,The cmdlet implementation maps the string or enum parameter to a uint16 or uint32 integer code.
+Define the 'Aggregation' structural discrepancy in cmdlet design.,A single cmdlet parameter mapping to multiple underlying CIM properties.
+Why might a Set-* cmdlet parameter map to a method call instead of a property set?,"When the underlying CIM property is read-only and requires a method (e.g., ChangeStartMode) to modify state."
+"On a Get-* cmdlet, what do parameters typically map to in the CIM/WMI layer?","They map to query filters (e.g., WQL) rather than property assignments."
+List three common CIM system properties that are rarely exposed directly as cmdlet parameters.,"__CLASS, __RELPATH, and __NAMESPACE."
+What is the default transport protocol used by CIM for remote management?,WS-Man.
+What is the standard procedure for mapping a cmdlet parameter to its underlying CIM property?,"Identify the class, inspect the CIM class schema, and compare property values before and after running the cmdlet."
+"Under the Mutually Embedded Perception Model (MEPM), what is the formula for the primal optimization problem?",$\min_{\theta} \mathcal{L}(\theta) = \mathcal{L}_{data}(\theta) + \lambda \mathcal{L}_{physics}(\theta)$
+"In MEPM optimization, what does Objective 1 (Data Fidelity) measure?","The Empirical Risk, or the discrepancy between model predictions and observed sensor data."
+"In MEPM optimization, what does Objective 2 (Physical Consistency) represent?","The violation of physical laws, acting as a soft constraint or regularizer."
+"For the Watchtower Omni-Source Sweep, which Python library is used to manage concurrent execution of bridge scripts?",asyncio.
+What function is responsible for launching Python bridge scripts in a non-blocking manner within the Watchtower UI?,asyncio.create_subprocess_exec
+What was the critical fix applied to 'abuse_check.py' regarding API keys?,API keys were moved from hardcoded plaintext to loading via os.getenv().
+What security measure was implemented for 'osint_abuseipdb.py' to prevent hardcoded Windows-specific paths?,It now uses environment variables with a fallback to the user's home directory.
+"In 'osint_maigret_bridge.py', how is the race condition during subprocess execution addressed?",By implementing asyncio.wait_for() with a specific timeout (30s for Maigret).
+Which command is used to purge exposed API keys from Git history after a security breach?,git filter-branch --force --index-filter 'git rm --cached --ignore-unmatch .env' -- --all
+What is the TypeScript rule for using the 'any' type in the Chrome DevTools MCP server project?,Do not use the 'any' type.
+Which TypeScript loop syntax is preferred over 'forEach' according to the AGENTS.md rules?,for..of
+"In 'chrome-devtools-mcp', what does the '--allow-unrestricted-paths' configuration disable?",The default path restriction that limits file-writing tools to the OS temp directory when no roots are configured.
+What environment variable disables the automatic check for updates in the Chrome DevTools MCP server?,CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS
+"When deploying Watchtower via Docker, how are services routed to the host gateway to avoid loopback paradoxes?",Services are routed to host.docker.internal.
+What is the purpose of the 'VPN Airlock' (Mango router) in the SwayZone infrastructure?,To establish hardware-level VPN isolation with a kernel-level global kill switch for outbound traffic.
+Which tool is implemented in 'osint_firecrawl_bridge.py' to prevent Layer 7 rate-limiting?,asyncio.Semaphore (with a limit of 5).
+How is the OptiPlex SSH interface hardened against unauthorized access?,Access is restricted to Ed25519 public key authentication only.
+What is the primary vulnerability in the SwayZone L2 topography?,"It is a flat, unsegmented logical subnet (192.168.68.0/24)."
+Why does the 'curl' alias in PowerShell 5.1 cause shell freezes when querying local JSON APIs?,"It maps to Invoke-WebRequest, which initializes the Internet Explorer engine to parse responses, trapping it in unhandled loops."
+What is the recommended replacement for the 'curl' alias in PowerShell 5.1 to ensure modern JSON processing?,curl.exe or Invoke-RestMethod.
+"In the MCP configuration, what command-line argument ensures the Genkit CLI runs without interactive prompts?",--non-interactive
+What is the 'Principle of Least Privilege' (PoLP) violation noted in the sz_mesh_reconciliation.md file?,Storing the GitHub Personal Access Token in plaintext inside a static JSON configuration file.
+What 'errorType' should be used in custom Maigret signatures to handle websites that return 200 OK for missing users?,errorType: message (pairing with a specific 'errorMsg' string).
+"In a Docker environment, what is the 'DOCKER_ENV=true' variable used for in the Watchtower Python scripts?",It enables auto-detection for routing service endpoints to container names rather than localhost.
+What is the 'soft_404_clipping' failure mode in OSINT scraping?,"When a target site returns a custom error page with a 200 OK status code, leading to false positives."
+How can 'IP Blacklisting' be mitigated when dispatching parallel connection workers?,By enforcing strict throttling and routing traffic through SOCKS5 Tor pools.
+What is the next objective for hardening the OptiPlex terminal environment?,Ensuring all PowerShell commands use the .venv\Scripts\Activate.ps1 pathing for dependency integrity.
+What TypeScript keyword is forbidden for type casting in the Chrome DevTools MCP project?,as
+How does the 'osint_phone.py' script now handle Abstract API calls to prevent hanging terminals?,It uses a 10-second timeout and catches asyncio.TimeoutError.
+What is the function of the '.env.template' file in the security patch suite?,It provides a secure structure for environment variables without including actual private keys.
+What was the fix for the 'Return Code: 127' failure on mobile nodes during edge inference?,"Deploying a standalone Python runtime, using Termux, or cross-compiling the inference binary for Android."
+"In the Watchtower monitoring stack, which ports are used for InfluxDB and Grafana respectively?",8086 for InfluxDB and 3000 for Grafana.
+What is the purpose of 'Exponential Backoff with Jitter' in the Watchtower extraction optimization?,To handle HTTP 429 (Too Many Requests) errors by varying the wait time between retries.
+What was the tactical directive for running Nmap scans to synchronize the mesh?,Strictly execute 'python mesh_sync_skill.py' and avoid custom shell pipelines.
+"In the Chrome DevTools MCP, what does the 'experimentalGcfFormat' flag enable?",GCF-encoded tool responses.
+What permission level is recommended for the PID directory in the Chrome DevTools MCP?,0o700 (secure permissions).
+What is the 'semantic_camouflage' mitigation strategy used to prevent system lockouts during exploit path generation?,Masking raw shell commands within exploit vectors to avoid triggering automated safety filters.
+"In OSINT sweeps, how is the 'brittle_xpath_decay' failure mode prevented?","By using resilient, ID-based or semantic XPath queries instead of positional divs."
+Which file is used to store high-entropy secrets for the SwayZone OptiPlex node base station?,.env
+"In the context of WMI, what does a 'Key' qualifier signify on a class property?",The property is part of the instance's unique identity.
+What is the primary difference between WMI and CIM transport on remote systems?,"CIM uses WS-Man by default, while WMI uses DCOM."
+What does a Set-* cmdlet typically do if the underlying CIM property is 'read-only'?,It calls an underlying method implemented by the CIM provider to effect the change.
+What is the 'Variable Injection (LPCI)' failure mode in red-team prompts?,Malicious strings instructing the model to break out of the system-prompt schema and leak datasets.
+How is the 'Empty-Set Null Error' mitigated in target configurations?,By implementing explicit schema validation to ensure the input configuration is secure before processing.
+What is the primary purpose of the 'osint_cert_bridge.py' bridge?,Passive subdomain extraction via crt.sh certificate transparency logs.
+What mechanism is used to mount an Edge TPU across Host/WSL reboots in the Watchtower stack?,USBIPD persistence.
+"In 'osint_phone.py', what does the use of 'stdout/stderr redirects' prevent in the async subprocess?",Hanging terminals during subprocess execution.
+What is the fix for 'Contextual Desynchronization' caused by recursive log parsing without pagination?,Enforcing server-side pagination and token map-reduce co-processing.
+What is the 'SpiderFoot' operational requirement for resolving template paths?,It must be launched directly from the 'Watchtower_Ops/spiderfoot' directory.
+"In the MCP server configuration, what command is used for 'npx' servers on a Windows host?",npx.cmd
+What was the fix for the '3.06 GiB .crdownload anomaly' in the SwayZone repository history?,Physical expungement from Git objects using the 'filter-repo' tool.
+"In 'sz_mesh_reconciliation.md', how are files 'surgically unblocked' in the PowerShell console?",By stripping OS zone identifiers from the scripts.
+Which environment variable disables usage statistics in the Chrome DevTools MCP server?,CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS
+How does the 'osint_brain.py' script handle missing JSON serialization validation?,It validates that the result is a dictionary before attempting json.dumps().
+What was the patch for the 'Docker Loopback Paradox' in 'hybrid_inference.py'?,Rerouting NODE_OPTIPLEX and INFLUX_URL to 'host.docker.internal'.
+"In PowerShell, what cmdlet is used to check for the presence of WMI classes?",Get-CimClass
+Which command-line argument for the 'sqlite' MCP server identifies the database location?,--db-path
+What is the TypeScript rule regarding the '!' operator for type assertion?,Do not use the '!' operator for type assertion.

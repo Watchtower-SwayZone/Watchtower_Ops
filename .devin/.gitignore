@@ -1,0 +1,7 @@
+# Devin CLI configuration - ignore sensitive files
+.env
+.env.local
+*.log
+logs/
+*.tmp
+*.cache

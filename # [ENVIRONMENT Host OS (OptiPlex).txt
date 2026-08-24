@@ -1,0 +1,74 @@
+# [ENVIRONMENT: Host OS (OptiPlex) / Python 3.12 / .venv Active]
+import subprocess
+import os
+import requests
+import threading
+from influxdb_client import InfluxDBClient, Point
+from influxdb_client.client.write_api import SYNCHRONOUS
+
+# 1. Hardened ICMP Sweep (Native Subprocess with Explicit Gating)
+def execute_mesh_sweep(target_ip):
+    """Probes a node using native Windows ping with strict timeouts [cite: 318, 444]."""
+    # Use explicit pathing to avoid ERROR_FILE_NOT_FOUND [cite: 421]
+    cmd = ["C:\\Windows\\System32\\ping.exe", "-n", "1", "-w", "500", target_ip]
+    try:
+        # Enforce timeout to prevent orphaned threads [cite: 9, 444]
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=2.0)
+        return "ONLINE" if "TTL=" in res.stdout else "OFFLINE"
+    except subprocess.TimeoutExpired:
+        return "TIMEOUT"
+
+# 2. Asynchronous Discord Webhook Dispatcher
+def dispatch_alert(event_type, details):
+    """Transmits high-priority alerts to the Discord C2 channel [cite: 119]."""
+    webhook_url = os.getenv("DISCORD_WEBHOOK_URL")
+    if not webhook_url: return
+
+    def send_request():
+        payload = {
+            "content": f"**[PROJECT WATCHTOWER: {event_type}]**\n> {details}",
+            "username": "Watchtower_C2"
+        }
+        try:
+            requests.post(webhook_url, json=payload, timeout=5)
+        except Exception: pass
+
+    # Execute in a detached thread to prevent GUI lag
+    threading.Thread(target=send_request, daemon=True).start()
+
+# 3. Telemetry Integration for C2 GUI
+def log_gui_telemetry(action, status):
+    """Streams C2 operational state to InfluxDB [cite: 122, 322]."""
+    client = InfluxDBClient(url=os.getenv("INFLUX_URL"), token=os.getenv("INFLUX_TOKEN"), org="watchtower")
+    write_api = client.write_api(write_options=SYNCHRONOUS)
+    
+    point = Point("security_audit") \
+        .tag("node", "optiplex_c2") \
+        .tag("action", action) \
+        .field("gui_heartbeat", 1) \
+        .field("status_code", 1 if status == "SUCCESS" else 0)
+    
+    write_api.write(bucket="watchtower", record=point)
+Do you get it?
+📊 Next Objective: Since your C2 dashboard is now live and whitelisted, would you like me to construct an Access Audit script that identifies the MAC address of every device attempting to hit Port 80, cross-referencing them against your Watchtower_Final_Baseline.csv to flag unauthorized nodes [cite: 354, 435]?
+where do i type this in?
+
+To deploy the integrated C2 logic and launch your dashboard, you must execute the commands within an Elevated PowerShell (Run as Administrator) terminal on your OptiPlex host workstation [cite: 417, 449].
+According to your L1 Cache objectives and tactical directives, the execution must strictly follow this environment pathing to maintain dependency integrity [cite: 140, 614]:
+Execution Environment ->
+Terminal: Open a new PowerShell window as an Administrator.
+Directory: Navigate to your operational root: cd D:\Watchtower_Ops [cite: 409, 417].
+Activation: Initialize your isolated virtual environment: & "D:\Watchtower_Ops\.venv\Scripts\Activate.ps1" [cite: 409, 614].
+Code Implementation ->
+Once your terminal is activated, perform the following two steps to finalize the deployment:
+Step 1: Update the GUI Logic
+Open D:\Watchtower_Ops\watchtower_gui.py in your editor and ensure the Hardened ICMP Sweep and Asynchronous Discord Dispatcher logic provided in the previous dispatch are correctly integrated into the file [cite: 436].
+Step 2: Launch the Tactical Dashboard
+Type the following command into your activated, elevated terminal to bind the server to Port 80 and make it accessible across the ksisway.noseafood namespace [cite: 141]:
+# [ENVIRONMENT: Host OS (OptiPlex) / Elevated PowerShell / .venv Active]
+streamlit run watchtower_gui.py --server.port 80 --server.address 0.0.0.0
+📊 Watchtower HUD: Post-Launch Verification
+After the dashboard is live, you can verify the integrity of the command plane through your Grafana HUD using this verification check [cite: 418]:
+Endpoint: http://ksisway.noseafood:80
+Audit Status: Run the audit_mesh_access.ps1 utility (Artifact #85) to confirm that only authorized mesh nodes (.109, .110, .112) are handshaking with the new Port 80 ingress [cite: 414, 553].
+Do you get it?

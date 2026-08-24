@@ -1,0 +1,22 @@
+# Nmap 7.99 scan initiated Sun Jul 26 02:09:01 2026 as: C:\\Users\\Lance\\scoop\\apps\\nmap\\current\\nmap.exe -sn -oG D:\\Watchtower_Ops\\live_nodes.txt 192.168.68.0/24
+Host: 192.168.68.1 ()	Status: Up
+Host: 192.168.68.100 ()	Status: Up
+Host: 192.168.68.102 ()	Status: Up
+Host: 192.168.68.103 ()	Status: Up
+Host: 192.168.68.104 ()	Status: Up
+Host: 192.168.68.105 ()	Status: Up
+Host: 192.168.68.114 ()	Status: Up
+Host: 192.168.68.116 ()	Status: Up
+Host: 192.168.68.117 ()	Status: Up
+Host: 192.168.68.118 ()	Status: Up
+Host: 192.168.68.119 ()	Status: Up
+Host: 192.168.68.120 ()	Status: Up
+Host: 192.168.68.125 ()	Status: Up
+Host: 192.168.68.128 ()	Status: Up
+Host: 192.168.68.131 ()	Status: Up
+Host: 192.168.68.247 ()	Status: Up
+Host: 192.168.68.248 ()	Status: Up
+Host: 192.168.68.249 ()	Status: Up
+Host: 192.168.68.250 ()	Status: Up
+Host: 192.168.68.110 (watchtower.ops)	Status: Up
+# Nmap done at Sun Jul 26 02:09:05 2026 -- 256 IP addresses (20 hosts up) scanned in 4.43 seconds

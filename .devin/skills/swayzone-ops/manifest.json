@@ -1,0 +1,17 @@
+{
+  "name": "swayzone-ops",
+  "version": "1.0.0",
+  "description": "SwayZone tactical operations and monitoring skill",
+  "author": "SwayZone Ops Team",
+  "triggers": [
+    "swayzone",
+    "telemetry",
+    "watchtower",
+    "discord bot",
+    "mesh network",
+    "tactical ledger",
+    "dns reconciliation",
+    "ollama watchdog",
+    "performance profiling"
+  ]
+}

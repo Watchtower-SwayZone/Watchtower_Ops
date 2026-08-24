@@ -1,0 +1,284 @@
+How do I use JS Miner to detect hidden API endpoints?
+
+JS Miner is a free extension for Burp Suite Professional that taps into the Burp web vulnerability scanner to find hardcoded secrets, subdomains, and hidden API endpoints within static files like JavaScript and JSON
+. It is specifically designed to passively detect API endpoints utilizing GET, POST, PUT, DELETE, and PATCH methods
+.
+Here is the step-by-step workflow to use JS Miner for detecting hidden API endpoints:
+Step 1: Walk the App To get the most out of JS Miner, you must first force the web application to download all of its static files and packages. Because modern frontend frameworks use "lazy loading" or "code splitting" (which limits code downloads until they are explicitly needed), you must click through and use as much of the application's functionality as possible within your browser
+.
+Step 2: Let JS Miner Scan Passively While you are interacting with the app, JS Miner will passively monitor the incoming static files routing through your Burp proxy
+. It will automatically flag potential secrets, credentials, and endpoints in the Site map
+. Be aware that you may encounter false positives (like the word "password"), but this passive data collection is a highly valuable baseline
+.
+Step 3: Force an Active Scan (JS Auto-Mine) Standard Burp Active Scans will not trigger JS Miner automatically, so you must do it manually
+.
+Once you have walked the app, locate the first call made into the web app after you have successfully authenticated (usually the root of the app, like a dashboard or home screen) in your Proxy history
+.
+Right-click that request and select Extensions > JS Miner > Run JS Auto-Mine (check everything)
+. This forces JS Miner to actively scan all gathered content
+.
+Step 4: Extract the Code via Source Maps JS Miner will actively hunt for JavaScript Source Map Files (.map files) that developers frequently forget to remove during deployment
+.
+If it finds them, it will attempt to reconstruct the web app into its original individual source files and directories, providing you with a local save path where you can view the un-minified code
+.
+If it cannot find any source maps, you can manually dump the static files you collected by right-clicking the top of the Site map and selecting Extensions > JS Miner > Scans > Dump Static Files
+.
+Step 5: Explore the Code for Routes and Endpoints Once the code is dumped to a local folder, you can explore the directories to map out hidden endpoints
+.
+You can use terminal tools like tree or specific JavaScript parsers like jsluice to navigate the output
+.
+Look for specific files like APIConstant.js or search through framework-specific folders (like actions, reducers, middleware, and sagas) to see exactly what events trigger requests to the hidden APIs
+.
+What is the Pan and Scan method in Gemma 3?
+How do twin neural networks optimize the fine-tuning process?
+Tell me more about the JA4+ fingerprinting standard.
+What is the Pan and Scan method in Gemma 3?
+
+The Pan and Scan (P&S) method in Gemma 3 is an adaptive windowing algorithm designed to help the model process high-resolution and non-square images without losing critical visual details
+.
+Here is how it works and why it is used:
+The Problem: Gemma 3's underlying vision encoder operates at a fixed resolution of 896 × 896 pixels
+. If you force a non-square or highly detailed image into this fixed square, it degrades the image quality, causing artifacts, making small objects disappear, and rendering text unreadable
+.
+The Solution: During inference, the P&S algorithm dynamically segments the original image into multiple non-overlapping crops of equal size that cover the entire image
+. Each individual crop is then resized to 896 × 896 pixels and passed to the encoder
+.
+The Benefits: By capturing images closer to their native aspect ratio and resolution, P&S drastically improves the model's performance on visual tasks that require reading text (like OCR and document understanding)
+.
+Key Characteristics:
+It is strictly an inference-time optimization
+.
+It is only applied when necessary, and the system controls the maximum number of crops generated
+.
+If you prioritize processing speed over high visual fidelity, the P&S feature can be disabled for faster inference
+.
+How does Pan and Scan improve document OCR in Gemma 3?
+How do twin neural networks use hard negatives for linkage?
+What are the security benefits of JA4 over JA3 fingerprinting?
+How does Pan and Scan improve document OCR in Gemma 3?
+
+The Pan and Scan (P&S) method improves document OCR (Optical Character Recognition) in Gemma 3 by preserving the fine visual details necessary for reading text, which are typically lost when processing high-resolution documents
+.
+Here is exactly how the mechanism improves document understanding:
+The Resolution Bottleneck: Gemma 3’s underlying vision encoder natively operates at a fixed, square resolution of 896 × 896 pixels
+. When a high-resolution, non-square document (like a standard letter-sized page) is forced into this fixed square, the image is heavily compressed
+. This degradation introduces artifacts and causes small details—like text characters—to become entirely unreadable
+.
+The Adaptive Windowing Solution: Instead of compressing the entire document into a single square, the P&S algorithm segments the image into multiple non-overlapping crops
+. Each individual crop is then resized to the optimal 896 × 896 pixels and fed to the encoder
+.
+The OCR Result: By evaluating the document in these smaller, high-fidelity segments, P&S allows the model to capture the image much closer to its native resolution and aspect ratio
+. Because the text is no longer squashed or distorted, the model's ability to accurately read text and understand complex document layouts improves drastically
+.
+How do I perform a JS Auto-Mine scan in Burp?
+Can Pan and Scan be disabled for faster inference?
+What are the resolution limits for SigLIP in Gemma 3?
+Can Pan and Scan be disabled for faster inference?
+
+Yes, the Pan and Scan (P&S) feature can be disabled for faster inference
+.
+Because P&S is strictly an inference-time optimization designed to adaptively segment and resize high-resolution or non-square images, turning it off reduces the computational overhead
+. However, if you disable it to prioritize processing speed, you may sacrifice the high visual fidelity required for tasks like document OCR, as the model will revert to compressing the entire image into its fixed 896 × 896 pixel resolution
+.
+How do I calculate a MurmurHash3 for favicon fingerprinting?
+Can I use JA4 fingerprints to track specific C2 servers?
+How do I enable or disable Pan and Scan in Gemma 3?
+How do I enable or disable Pan and Scan in Gemma 3?
+
+Based on the provided sources, while it is confirmed that the Pan and Scan (P&S) feature is an inference-time optimization that can be disabled for faster inference
+, the exact API parameter, code, or configuration flag required to toggle it on or off is not specified.
+The sources do note that when the feature is active, the windowing algorithm is applied automatically "only when necessary," and the system controls the maximum number of crops generated
+.
+To find the specific programming instructions for disabling P&S, you may need to consult the official Gemma 3 code repository or inference SDK documentation, as that level of technical implementation is not detailed in the technical report.
+How do I check if my OSINT scraper's uTLS library is updated for PQC?
+Tell me more about the Keyway MCP Server for AI agents.
+What is the Nginx/Apache Path Confusion exploit?
+How do I check if my OSINT scraper's uTLS library is updated for PQC?
+
+To check if your OSINT scraper's uTLS library is updated for Post-Quantum Cryptography (PQC) and secure against modern detection mechanisms, you must verify your version number and audit your active fingerprint configurations.
+Here are the specific steps to ensure your scraper is PQC-ready:
+1. Verify You Are Running uTLS Version 1.8.2 or Later If your Go-based scraper uses github.com/refraction-networking/utls versions 1.6.0 through 1.8.1, you are actively exposed to two critical fingerprinting vulnerabilities
+:
+CVE-2026-26995 (The Missing Padding Extension): As noted in our previous sync, older versions of uTLS fail to replicate the padding extension that real Chrome browsers add to ClientHello messages
+. Without this padding, deep packet inspection systems can instantly flag your scraper based on the packet length
+.
+CVE-2026-27017 (ECH/GREASE Mismatch): Older profiles randomly selected cipher suites for the Encrypted Client Hello (ECH) while hardcoding the outer cipher suite, creating an inconsistency (e.g., mixing AES and ChaCha20) that a real Chrome browser would never generate
+.
+The Fix: You must upgrade uTLS to version 1.8.2 or later, which patches both vulnerabilities
+.
+2. Stop Pinning Pre-PQ Fingerprints Upgrading the library is not enough if your code forces the use of an outdated TLS profile.
+If your scraper is pinned to a legacy fingerprint like HelloChrome_120, it will not send the required post-quantum key share
+. Content Delivery Networks (CDNs) will cross-reference your modern User-Agent header with your outdated TLS handshake and immediately flag the mismatch
+.
+The Fix: Switch your configuration to use HelloChrome_131 (or a newer profile) to guarantee that the X25519MLKEM768 hybrid key share is included in the handshake
+.
+3. Actively Audit Your ClientHello Packets You should actively verify that your scraper is transmitting the correct post-quantum signals:
+Packet Inspection: Run your scraper through Wireshark or use Scrapfly's JA3 fingerprint tool to inspect the generated ClientHello
+. Look specifically at the key_shares extension; if it only shows the classical X25519 key and is missing the massive X25519MLKEM768 key share, your stack is not PQC-ready
+.
+Structural Validation: Use tools like httpcloak to verify that your ClientHello matches the exact size, TCP packet count, and extension order expected of a real browser
+.
+Monitor HelloRetryRequest (HRR) Rates: Keep an eye on your connection metrics. If your scraper triggers a high rate of HelloRetryRequest responses from servers, it is a behavioral indicator that your client is failing to properly negotiate the expected post-quantum key groups
+.
+What exact packet sizes distinguish post-quantum from classical TLS handshakes?
+Can you explain the difference between local and global attention?
+What are the specific features JS Miner uses for entropy?
+What exact packet sizes distinguish post-quantum from classical TLS handshakes?
+
+The transition from classical to post-quantum cryptography (PQC) fundamentally changes the physical characteristics and packet sizes of the TLS 1.3 handshake.
+Here are the exact packet size differences that distinguish classical from post-quantum TLS handshakes:
+1. The ClientHello Packet (Client to Server) The most immediate indicator is the size of the initial ClientHello packet due to the new key exchange algorithms:
+Classical Size: A traditional ClientHello message is compact, typically ranging between 300 and 500 bytes
+. The classical X25519 key share takes up only 32 to 36 bytes
+. Because the standard TCP Maximum Segment Size (MSS) on the internet is approximately 1,460 bytes, a classical ClientHello easily fits into a single TCP packet
+.
+Post-Quantum Size: Post-quantum handshakes utilize the X25519MLKEM768 hybrid key share
+. The ML-KEM-768 public key itself is 1,184 bytes, making the combined hybrid key share 1,216 bytes
+. This injects an additional 1,088 bytes into the handshake
+, pushing the total ClientHello size to over 1,400 bytes
+ (and frequently over 1,700 bytes with standard extensions)
+.
+The Fragmentation Indicator: Because the post-quantum ClientHello exceeds the 1,460-byte MSS threshold, the TCP stack is forced to segment the message across multiple packets
+. This multi-packet fragmentation is a primary behavioral signal used to detect post-quantum connections
+.
+2. The Certificate & ServerHello Flight (Server to Client) The server's response also drastically inflates in size due to post-quantum digital signatures (such as ML-DSA-65) replacing classical RSA or ECDSA certificates:
+Classical Size: A classical server response (using an RSA-2048 certificate chain) is typically around 3.5 KB, bringing the total server-to-client flight to roughly 4 to 5 KB
+. This usually completes in a single round trip (1-RTT)
+.
+Post-Quantum Size: A post-quantum ML-DSA-65 certificate chain explodes in size to approximately 12 KB
+. This increases the total server-to-client handshake flight to roughly 17 KB for a pure PQC connection, and up to 22 KB during the hybrid transition period where both classical and PQC algorithms are packaged together
+.
+Why This Matters for Detection: Because these size differences are so massive, Content Delivery Networks (CDNs) and firewalls can detect a post-quantum handshake instantly. If an automated scraper claims to be a modern browser (like Chrome 131+) in its User-Agent header, but it transmits a classical, 300-byte, single-packet ClientHello, security systems will immediately flag the discrepancy and drop the connection before any HTTP traffic is even exchanged
+.
+What is the exact size of the hybrid key share?
+How can I detect fragmented post-quantum handshake packets?
+How does Pan and Scan improve OCR for non-square images?
+What is the exact size of the hybrid key share?
+
+The exact size of the post-quantum hybrid key share (X25519 + ML-KEM-768) depends on whether the packet is being transmitted by the client or the server:
+The Client Key Share is exactly 1,216 bytes
+. This massive payload is composed of the classical X25519 public key (32 bytes) combined with the new ML-KEM-768 public key (1,184 bytes)
+.
+The Server Key Share is exactly 1,120 bytes
+. This response is composed of the classical X25519 key share (32 bytes) combined with the ML-KEM-768 ciphertext (1,088 bytes)
+.
+For context, a purely classical X25519 key exchange requires only 32 bytes from both the client and the server (64 bytes total)
+. Transitioning to the post-quantum hybrid key exchange adds approximately 2KB of total data to the TLS handshake
+.
+How do I calculate the MurmurHash3 value for a favicon?
+Can you explain the differences between JA3 and JA4 fingerprints?
+What are the common false positives when scanning with JS Miner?
+How do I calculate the MurmurHash3 value for a favicon?
+
+To calculate the MurmurHash3 (MMH3) value for a favicon, you can either construct a custom Python script to perform the specific formatting or use an automated command-line tool.
+Method 1: The Manual Python Calculation If you are building your own reconnaissance script, you must install the mmh3 Python module
+. You cannot simply hash the raw image; you must format the data exactly as search engines like Shodan do
+. The mathematical and technical process is as follows:
+Retrieve the raw byte stream of the target's favicon.ico image file
+.
+Convert the raw bytes into a Base64-encoded string
+.
+Format the Base64 string by inserting a carriage return and newline character (\n) exactly every 76 characters
+. This specifically replicates the standardized MIME encoding format utilized by Shodan's scanning engines
+.
+Apply the MurmurHash3 algorithm to this formatted Base64 string, which will yield the final 32-bit signed integer hash
+.
+Method 2: Using the favscan Tool If you want to skip the manual coding, you can use favscan, a simple command-line tool developed by Shodan that automates the entire hashing process
+.
+When executed, favscan will automatically check the target's common /favicon.ico path, and if it fails, it will scrape the frontpage to find the hidden shortcut icon link
+.
+It supports URLs, hostnames, and local files
+.
+You can instantly generate the hash by running a command like favscan google.com or pointing it at a downloaded file using favscan file://favicon.ico
+--------------------------------------------------
+The X25519MLKEM768 hybrid key share fragmentation is a network phenomenon caused by the massive size of modern post-quantum cryptographic (PQC) keys used during the TLS 1.3 handshake.
+Here is a breakdown of why this fragmentation occurs and its operational consequences:
+1. The Size Explosion of the ClientHello
+During a traditional TLS handshake, the initial ClientHello message is very compact, typically ranging between 300 and 500 bytes
+. Because the standard internet TCP Maximum Segment Size (MSS) is approximately 1,460 bytes, a classical ClientHello fits easily inside a single TCP packet
+.
+However, to defend against future quantum computers, the industry is transitioning to hybrid key exchanges that pair a classical algorithm (X25519) with a quantum-resistant algorithm (ML-KEM-768)
+. This X25519MLKEM768 hybrid key share is massive—the client key share alone is 1,216 bytes
+. When this is added to the ClientHello along with standard extensions, the total size of the message swells to between 1,400 and over 1,700 bytes
+.
+Because this enormous payload exceeds the 1,460-byte TCP MSS threshold, the TCP stack is physically forced to split (or fragment) the ClientHello message across two or more TCP packets
+.
+2. Bot Detection and TCP Segmentation Profiling
+This fragmentation has inadvertently created a highly effective new behavioral signal for detecting automated scrapers and bots
+.
+The Browser Pattern: Genuine web browsers handle this fragmentation by writing the handshake to the network socket in a very specific, standardized way, producing distinctive packet boundaries
+.
+The Scraper Pattern: Automated scraping libraries that attempt to spoof a modern browser often try to fake this large payload by padding it with dummy bytes
+. However, because they typically write the stream using a single system call (like write()), they generate an unnatural TCP segmentation pattern
+. Content Delivery Networks (CDNs) can analyze this specific fragmentation pattern as a secondary fingerprinting signal to instantly expose the bot
+.
+3. Network Disruption and Legacy Calcification
+The multi-packet segmentation of the ClientHello is also wreaking havoc on older network infrastructure
+. Many legacy firewalls, Intrusion Prevention Systems (IPS), and rigid load-balancer rules were hardcoded with the assumption that a ClientHello would always arrive in a single TCP segment
+. Because these intermediate devices often lack the logic to properly reassemble a fragmented TLS stream, they end up dropping the packets, resulting in corrupted TCP streams and connection timeouts
+-------------------------------------------------
+Because the X25519MLKEM768 hybrid key share is so large, it pushes the total ClientHello message size beyond the standard TCP Maximum Segment Size (MSS) of approximately 1,460 bytes
+. To transmit this massive payload, the TCP stack is forced to fragment the ClientHello message across multiple packets
+.
+Genuine web browsers handle this fragmentation by writing the handshake to the network socket in a highly specific and standardized manner
+. This process naturally creates distinctive packet boundaries and TCP segmentation patterns that are characteristic of legitimate browser traffic
+.
+This browser-specific handling has inadvertently created a new, highly effective method for detecting bots. Automated scraping libraries often fail to replicate these exact packet boundaries
+. When scrapers try to fake this large payload or spoof a modern browser, they typically write the data stream using a single system call (such as write())
+. This generates an unnatural TCP segmentation pattern that Content Delivery Networks (CDNs) and security systems can analyze to instantly flag the connection as a bot
+-------------------------------------------------------------
+The standard Ethernet Maximum Transmission Unit (MTU) of 1,500 bytes translates to a TCP Maximum Segment Size (MSS) of approximately 1,460 bytes once network protocol overheads (like IP and TCP headers) are accounted for
+.
+Here is how the X25519MLKEM768 key share compares to that physical limit:
+Classical Handshakes: A traditional TLS ClientHello message is very compact, typically ranging between 300 and 500 bytes
+. This allows the entire cryptographic request to easily fit inside a single 1,500-byte Ethernet MTU packet
+.
+Post-Quantum Handshakes: The X25519MLKEM768 hybrid key exchange requires significantly larger keys. Introducing the ML-KEM-768 public key share alone adds an extra 1,088 bytes to the ClientHello
+. When this massive key share is paired with standard TLS extensions, the total size of the ClientHello message swells to over 1,700 bytes
+.
+The Fragmentation Result: Because this 1,700+ byte payload explicitly overshoots the typical 1,500-byte Ethernet MTU (and its ~1,460-byte MSS limit), the TCP stack is physically forced to segment the ClientHello message across multiple packets to transmit it over the network
+--------------------------------------------------------
+Building on our previous discussion about key share sizes and fragmentation, comparing X25519MLKEM768 to classical RSA and ECDH (Elliptic Curve Diffie-Hellman) reveals fundamental shifts in architectural design, physical packet size, and computational speed.
+Here is how the modern post-quantum standard compares to classical algorithms:
+1. Architecture and Security Model
+Classical (RSA/ECDH): Traditional key exchanges rely purely on classical mathematical problems—such as prime factorization for RSA or discrete logarithms for ECDH—that future quantum computers will be able to crack efficiently
+.
+Post-Quantum Hybrid (X25519MLKEM768): This is a hybrid algorithm designed to provide a bridge to the quantum era. It pairs a classical elliptic curve (X25519) with a quantum-resistant, lattice-based algorithm (ML-KEM-768, formerly Kyber)
+. During the TLS handshake, both keys are generated and the final shared secret is derived by concatenating the results of both the classical and post-quantum exchanges
+. This ensures that even if quantum computers eventually break the classical ECDH encryption, the ML-KEM component will still safeguard the data against "harvest now, decrypt later" attacks
+.
+2. Physical Key Size (The Bandwidth Cost) As we noted earlier regarding fragmentation, the shift from classical to post-quantum cryptography requires significantly more network bandwidth
+:
+Classical Sizes: A standard X25519 key exchange is highly compact, requiring only 32 bytes each from the client and server (64 bytes total)
+. A standard ECDHE P-256 exchange requires 65 bytes each (130 bytes total)
+.
+Hybrid Sizes: The X25519MLKEM768 key exchange adds approximately 2KB of total data to the handshake. The client key share swells to 1,216 bytes, and the server's response expands to 1,120 bytes
+. This massive size increase explicitly causes the TCP packet fragmentation used to fingerprint automated scrapers
+.
+3. Computational Speed (The Processing Benefit) Counterintuitively, while post-quantum keys are physically much larger, the mathematical algorithms themselves are actually more efficient than legacy classical methods:
+Speed Comparison: An ML-KEM key exchange takes approximately 40 microseconds, which is vastly faster than a classical RSA key exchange that takes around 1 millisecond (1,000 microseconds)
+.
+The Real Bottleneck: Because post-quantum cryptography requires less CPU time than legacy RSA operations, its overall computational overhead is considered neutral to positive
+. The primary performance cost of the post-quantum transition is almost entirely tied to network bandwidth and the latency introduced by transmitting larger packets, rather than server processing speeds
+------------------------------------------------------------
+To update your Go-based scraper's uTLS library to the HelloChrome_131 fingerprint for Post-Quantum Cryptography (PQC), you need to update both your library dependency and your script's configuration:
+Upgrade your uTLS dependency to version 1.8.2+: Update your github.com/refraction-networking/utls package to version 1.8.2 or later
+. This is a mandatory step because uTLS versions 1.6.0 through 1.8.1 contain specific vulnerabilities (CVE-2026-26995 and CVE-2026-27017) that fail to accurately replicate Chrome's padding extensions and Encrypted Client Hello (ECH) cipher selections
+.
+Update the pinned profile in your code: Locate where your Go code configures the TLS client to impersonate a browser. You must stop pinning pre-PQ fingerprints (such as HelloChrome_120) and explicitly change the profile to HelloChrome_131 or a newer version
+.
+Making this switch ensures that your scraper correctly includes the massive X25519MLKEM768 hybrid key share in its ClientHello
+. If your scraper continues to use an older profile while its HTTP headers claim to be a modern Chrome browser, Content Delivery Networks (CDNs) will instantly detect the missing post-quantum key share and block the connection before any HTTP traffic is even processed
+-------------------------------------------------------------
+If you are building your scraper with Go, you can upgrade uTLS by updating your project's dependency for the github.com/refraction-networking/utls package to version 1.8.2 or later
+. While the provided sources do not specify the exact terminal command, this is typically executed using standard Go module commands (such as running go get github.com/refraction-networking/utls@v1.8.2 or @latest in your project directory—please note this specific command is standard Go knowledge outside of the provided text).
+Upgrading to version 1.8.2 or higher is a mandatory security step because versions 1.6.0 through 1.8.1 suffer from two critical vulnerabilities (CVE-2026-26995 and CVE-2026-27017) that fail to properly replicate Chrome's padding extensions and Encrypted Client Hello (ECH) cipher selections
+.
+To ensure your upgrade is fully effective against modern Post-Quantum Cryptography (PQC) detection, you must also follow these configuration steps after updating the library:
+Update Pinned Fingerprints: Upgrading the uTLS library will not help if your code forces the use of an outdated TLS profile. You must stop pinning pre-PQ fingerprints (like HelloChrome_120) and update your configuration to use HelloChrome_131 or a newer profile to guarantee that the X25519MLKEM768 hybrid key share is included in your handshake
+.
+Validate the Packet Structure: After updating, use a tool like httpcloak to test your ClientHello packet and verify that it matches the exact size, extension order, and TCP packet count expected of the real browser you are mimicking
+.
+Monitor HRR Rates: Keep an eye on your connection metrics for elevated HelloRetryRequest (HRR) rates
+. A higher HRR rate compared to real browser traffic is a behavioral signal that your scraper is still failing to properly negotiate post-quantum key groups
+.

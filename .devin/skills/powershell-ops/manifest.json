@@ -1,0 +1,16 @@
+{
+  "name": "powershell-ops",
+  "version": "1.0.0",
+  "description": "PowerShell operations and automation for SwayZone Ops",
+  "author": "SwayZone Ops Team",
+  "triggers": [
+    "powershell",
+    "ps1",
+    "windows script",
+    "task scheduler",
+    "scheduled task",
+    "windows service",
+    "system administration",
+    "automation"
+  ]
+}

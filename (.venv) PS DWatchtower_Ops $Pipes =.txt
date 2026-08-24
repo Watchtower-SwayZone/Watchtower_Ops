@@ -1,0 +1,26 @@
+(.venv) PS D:\Watchtower_Ops> $Pipes = Get-CimInstance -ClassName Win32_Process -Filter "Name LIKE '%chrome.exe%' OR Name LIKE '%msedge.exe%'" |
+>>          Where-Object { $_.CommandLine -match "--remote-debugging-pipe" }
+(.venv) PS D:\Watchtower_Ops> if ($Pipes) {
+>>     Write-Error "[!!!] SECURITY ALERT: Found browser processes using socketless pipe transport!"
+>> } else {
+>>     Write-Host "[+] No invisible control channels detected." -ForegroundColor Green
+>> }
+[+] No invisible control channels detected.
+(.venv) PS D:\Watchtower_Ops> $ip_address = "192.168.68.110"
+(.venv) PS D:\Watchtower_Ops> $domain = "ksisway.noseafood"
+(.venv) PS D:\Watchtower_Ops> $hosts_path = "$env:windir\System32\drivers\etc\hosts"
+(.venv) PS D:\Watchtower_Ops> Add-Content -Path $hosts_path -Value "`n$ip_address`t$domain"
+(.venv) PS D:\Watchtower_Ops> Clear-DnsClientCache
+(.venv) PS D:\Watchtower_Ops> Write-Output "Static route added: $domain -> $ip_address"
+Static route added: ksisway.noseafood -> 192.168.68.110
+(.venv) PS D:\Watchtower_Ops> [Environment]::SetEnvironmentVariable("OLLAMA_HOST", "0.0.0.0:11434", "Machine")
+(.venv) PS D:\Watchtower_Ops> Write-Output "Ollama host binding updated to 0.0.0.0:11434"
+Ollama host binding updated to 0.0.0.0:11434
+(.venv) PS D:\Watchtower_Ops> Write-Output "Restarting Ollama..."
+Restarting Ollama...
+(.venv) PS D:\Watchtower_Ops> Stop-Process -Name "ollama*" -Force -ErrorAction SilentlyContinue
+(.venv) PS D:\Watchtower_Ops> Start-Sleep -Seconds 2
+(.venv) PS D:\Watchtower_Ops> Start-Process -FilePath "ollama" -ArgumentList "serve" -WindowStyle Hidden
+(.venv) PS D:\Watchtower_Ops> Write-Output "Ollama engine reinitialized. ksisway.noseafood:11434 is now listening."
+Ollama engine reinitialized. ksisway.noseafood:11434 is now listening.
+(.venv) PS D:\Watchtower_Ops>

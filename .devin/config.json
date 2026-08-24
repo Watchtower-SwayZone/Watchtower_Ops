@@ -1,0 +1,56 @@
+{
+  "project": {
+    "name": "SwayZone Ops",
+    "description": "SwayZone tactical operations and monitoring system",
+    "version": "1.0.0"
+  },
+  "environment": {
+    "python": {
+      "primary_venv": ".venv",
+      "secondary_venv": ".venv_v4",
+      "default_python": "python"
+    },
+    "node": {
+      "node_version": "latest",
+      "package_manager": "npm"
+    },
+    "docker": {
+      "compose_file": "docker-compose.yml",
+      "container_prefix": "swayzone"
+    }
+  },
+  "hooks": {
+    "pre_exec": [
+      "echo 'Starting SwayZone operation...'"
+    ],
+    "post_exec": [
+      "echo 'Operation completed.'"
+    ],
+    "pre_edit": [
+      "echo 'Editing file...'"
+    ],
+    "post_edit": [
+      "echo 'File edited successfully.'"
+    ]
+  },
+  "paths": {
+    "telemetry": "./telemetry_*",
+    "swayzone_scripts": "./sz_*",
+    "watchtower": "./watchtower_*",
+    "discord_bot": "./swayzone-discord-bot.py",
+    "tactical_ledger": "./SwayZone_Tactical_Ledger.*",
+    "requirements": "./requirements*.txt"
+  },
+  "monitoring": {
+    "enabled": true,
+    "log_level": "info",
+    "log_file": "./logs/devin_ops.log"
+  },
+  "skills": {
+    "enabled": [
+      "swayzone-ops",
+      "python-dev",
+      "powershell-ops"
+    ]
+  }
+}

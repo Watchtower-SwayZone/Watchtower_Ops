@@ -1,0 +1,2 @@
+Test file for Python pre-commit hook verification.
+Contains a fake API key: AIzaSyFakeKey12345678901234567890123

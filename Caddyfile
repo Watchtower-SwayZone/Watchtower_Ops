@@ -1,0 +1,45 @@
+# Caddyfile - Local HTTPS Proxy for Ollama / LM Studio (macOS ATS Bypass)
+# Exposes HTTPS on port 11435 and routes traffic securely to port 11434
+# Run in the same directory: caddy run --config Caddyfile
+
+localhost:11435 {
+    # Generate an on-the-fly, trusted local self-signed certificate in the system trust store
+    tls internal
+
+    # Proxy all traffic to the local Ollama API
+    reverse_proxy localhost:11434 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+    }
+
+    # CORS Headers for the browser handshake (supports credentialed requests)
+    header {
+        # Allow requests from the official TypingMind PWA or local dev environments
+        Access-Control-Allow-Origin "http://localhost:9999"
+        Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
+        Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+        Access-Control-Allow-Credentials "true"
+        Access-Control-Max-Age "7200"
+        
+        # Security Hardening Headers
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer-when-downgrade"
+    }
+
+    # Handle CORS preflight (OPTIONS) requests directly at the proxy layer
+    @options {
+        method OPTIONS
+    }
+    respond @options "" 204 {
+        header {
+            Access-Control-Allow-Origin "http://localhost:9999"
+            Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
+            Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+            Access-Control-Allow-Credentials "true"
+            Access-Control-Max-Age "7200"
+        }
+    }
+}

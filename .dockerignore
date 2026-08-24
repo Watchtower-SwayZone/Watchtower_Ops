@@ -1,0 +1,60 @@
+# Build artifacts
+.git
+.venv
+.venv_v4
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.pytest_cache
+.coverage
+build/
+dist/
+*.egg
+
+# Node/Frontend
+node_modules
+.next
+.nuxt
+dist
+build
+
+# Sensitive files (CRITICAL)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*.p12
+DISCORD_TOKEN*
+MTQ0NjA4ODkzMDIzNDQ3MDQwMA*
+
+# Logs and temp
+*.log
+*.tmp
+*.pid
+.DS_Store
+
+# Large media/data
+data/
+media/
+screenshots/
+Models/
+Takeout/
+My Drive/
+
+# IDEs
+.vscode
+.idea
+*.swp
+*.swo
+.venv_*
+
+# OS
+Thumbs.db
+.AppleDouble
+
+# Preserve only what's needed
+!requirements.txt
+!discord_bot.py
+!.env.template

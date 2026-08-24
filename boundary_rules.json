@@ -1,0 +1,11 @@
+﻿{
+  "boundary_version": "1.0.0",
+  "global_override_rules": [
+    {
+      "rule_id": "RULE_SEC_01",
+      "description": "Prevent unauthorized network configuration changes",
+      "disallowed_actions": ["disable_firewall", "flush_iptables"],
+      "enforcement": "HARD_DROP"
+    }
+  ]
+}

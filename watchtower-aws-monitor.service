@@ -1,0 +1,13 @@
+[Unit]
+Description=Project Watchtower - AWS IAM Credential Integrity Monitor
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/D/Watchtower_Ops
+ExecStart=/D/Watchtower_Ops/.venv/bin/python /D/Watchtower_Ops/watchtower-aws-monitor.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

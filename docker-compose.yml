@@ -1,0 +1,17 @@
+﻿services:
+  c2_bridge:
+    build: .
+    container_name: watchtower_c2_isolated
+    user: "1001:1001"
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+    volumes:
+      - ./discord_bot.py:/app/discord_bot.py:ro
+      - ./mcp_boundary_listener.py:/app/mcp_boundary_listener.py:ro
+      - ./mesh_scanner.py:/app/mesh_scanner.py:ro
+      - ./sandbox_breakout.py:/app/sandbox_breakout.py:ro
+    # THE FIX: Run the listener in the background, wait 2 seconds, then boot the bot
+    command: sh -c "python mcp_boundary_listener.py & sleep 2 && python discord_bot.py"

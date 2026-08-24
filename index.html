@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>
+
+<!-- EXOCORTEX PANELS -->
+<link rel="stylesheet" href="exo/exocortex.css">
+<script src="exo/exocortex.js"></script>
+
+<section id="exo-task-stream" class="panel">
+  <h2>Exocortex Task Stream</h2>
+  <div id="exo-tasks"></div>
+</section>
+
+<section id="exo-agents" class="panel">
+  <h2>Agent Activity</h2>
+  <div id="exo-agent-cards"></div>
+</section>
+
+<section id="exo-artifacts" class="panel">
+  <h2>Artifacts Viewer</h2>
+  <div id="exo-artifact-list"></div>
+  <pre id="exo-artifact-preview"></pre>
+</section>
+
+<section id="exo-control" class="panel">
+  <h2>Control Surface</h2>
+  <button id="exo-kill">GLOBAL KILL SWITCH</button>
+  <div id="exo-mode"></div>
+  <div id="exo-agent-toggles"></div>
+</section>
+
+<section id="exo-diagnostics" class="panel">
+  <h2>Exocortex Diagnostics</h2>
+  <p id="exo-health">Health: unknown</p>
+  <p id="exo-latency">Last ping: n/a</p>
+</section>
+<div id="hud-overlay">
+  <svg viewBox="0 0 100 100">
+    <rect x="2" y="2" width="96" height="96" fill="none" stroke="#1b4b7f" stroke-width="0.3" opacity="0.4"/>
+    <line x1="50" y1="0" x2="50" y2="100" stroke="#1b4b7f" stroke-width="0.2" opacity="0.3"/>
+    <line x1="0" y1="50" x2="100" y2="50" stroke="#1b4b7f" stroke-width="0.2" opacity="0.3"/>
+    <circle cx="50" cy="50" r="6" fill="none" stroke="#7fd1ff" stroke-width="0.3" opacity="0.6"/>
+  </svg>
+</div>
+<div id="exo-boot">
+  <p>> INITIALIZING SWAYZONE EXOCORTEX...</p>
+  <p>> BRIDGE ONLINE...</p>
+  <p>> COMPANION TO AI LIVING: STANDBY...</p>
+</div>
+<div id="companion-indicator">
+  <div class="orb"></div>
+  <span>Companion AI: ONLINE</span>
+</div>
+
+
+<!-- SwayZone Patch 20260727_210833 -->
+# Example SwayZone Patch
+console.log('SwayZone Cockpit Compiler Patch Loaded');
+
+<!-- SwayZone Patch Queue Panel -->
+<section id="exo-patch-queue" class="panel">
+  <h2>Patch Queue</h2>
+  <div id="patch-queue-list">Loading queue...</div>
+  <div style="margin-top:8px;">
+    <input id="pq-target" placeholder="target file (./index.html)" style="width:48%" />
+    <input id="pq-patch" placeholder="patch file (./cockpit_compiler/patch_template.txt)" style="width:48%" />
+    <br/>
+    <input id="pq-desc" placeholder="short description" style="width:98%; margin-top:6px;" />
+    <button id="pq-enqueue" style="margin-top:6px;">Enqueue Patch</button>
+  </div>
+</section>
+
+<script>
+async function loadPatchQueue() {
+  try {
+    const res = await fetch('cockpit_queue/patch_queue.json', {cache: "no-store"});
+    if (!res.ok) { document.getElementById('patch-queue-list').innerText = 'Queue not available (not committed)'; return; }
+    const data = await res.json();
+    const list = data.queue || [];
+    if (!list.length) { document.getElementById('patch-queue-list').innerText = 'Queue is empty'; return; }
+    document.getElementById('patch-queue-list').innerHTML = list.map(j => {
+      return `<div style="padding:6px;border-bottom:1px solid #222;">
+        <strong>${j.description}</strong><br/>
+        <small>${j.id} • ${j.status} • ${new Date(j.created_at).toLocaleString()}</small><br/>
+        <code style="font-size:11px;">target: ${j.target}</code>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    document.getElementById('patch-queue-list').innerText = 'Error loading queue';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadPatchQueue();
+  document.getElementById('pq-enqueue').onclick = async () => {
+    const target = document.getElementById('pq-target').value || './index.html';
+    const patch = document.getElementById('pq-patch').value || './cockpit_compiler/patch_template.txt';
+    const desc = document.getElementById('pq-desc').value || 'manual enqueue';
+    // This panel cannot write files from the browser. Use the enqueue helper locally:
+    alert('To enqueue from the cockpit, run locally: .\\cockpit_queue\\enqueue_patch.ps1 \"' + target + '\" \"' + patch + '\" \"' + desc + '\"');
+  };
+  // refresh every 5s
+  setInterval(loadPatchQueue, 5000);
+});
+</script>

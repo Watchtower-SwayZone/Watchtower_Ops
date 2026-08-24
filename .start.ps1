@@ -1,0 +1,2 @@
+param()
+& "\start.ps1"

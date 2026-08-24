@@ -1,0 +1,21 @@
+[ENVIRONMENT: Docker Container Shell]
+
+## SWAYZONE SYSTEM HEALTH & RESOURCE REPORT
+
+| Metric | Status / Details |
+| :--- | :--- |
+| **Operating Environment** | Linux (Docker Container running Node 24.15.0) |
+| **Memory Usage** | 112.80 MB RSS (Healthy / Minimal footprint) |
+| **Active Processes** | Nominal; core MCP server processes only |
+
+### ACTIVE MOUNTED VOLUMES (MIGRATED TO SWAYZONE)
+* `/D/SwayZone_Ops` 
+* `/D/SwayZone_Brain` 
+* `/D/SWAYZONE_OSINT` 
+* `/D/OSINT_Staging`
+* `/D/Packet_Captures`
+
+### TELEMETRY & SECURITY POSTURE
+* **Status:** Enabled & Enforced
+* **Command Blocks:** `rmdir`, `sudo`, `mount`
+* **Risk Mitigation:** **Strict command execution enforcement is active to prevent container escape, unauthorized privilege escalation, and host environment corruption.**

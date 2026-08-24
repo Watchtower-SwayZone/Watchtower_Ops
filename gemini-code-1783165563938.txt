@@ -1,0 +1,9 @@
+# STEP 1: PURGE ENTERPRISE AUTHENTICATION
+1. Open Antigravity IDE Command Palette (Ctrl+Shift+P)
+2. Execute: > Gemini Code Assist: Sign Out
+
+# STEP 2: RE-ROUTE TO ZERO-COST API
+1. Navigate to Google AI Studio (aistudio.google.com) to generate a standard API key.
+2. In Antigravity, open Code Assist settings.
+3. Change authentication method from "Google Cloud / Enterprise" to "API Key".
+4. Input the generated key to bypass the license check and restore AI functionality.

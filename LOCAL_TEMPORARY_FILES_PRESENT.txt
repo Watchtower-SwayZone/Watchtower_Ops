@@ -1,0 +1,2 @@
+You have temporary local tools that are hidden via .git/info/exclude.
+Remove them from exclude when ready to track.

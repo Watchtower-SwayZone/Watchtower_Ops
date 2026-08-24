@@ -1,0 +1,9 @@
+﻿Area,What I found,Impact / Risk
+Dashboards,watchtower-grafana-dashboard.json (two copies) and .env.grafana present,Good starting point; check for secrets in .env.grafana
+Metrics ingestion,watchtower-telegraf-*.conf present; no confirmed Prometheus scrape target for PM2,Telegraf can feed metrics; PM2 needs exporter for per-process metrics
+Exporters / scripts,pm2_prom_exporter.py exists but prometheus_client missing in venv,Exporter won’t run until dependency installed
+UI,"Multiple UI implementations: dashboard.py, dashboard_app.py, watchtower_gui.py, React WatchtowerDashboard",Pick one primary UI tech (Streamlit or React) to avoid maintenance overhead
+Config drift,"Multiple config files: mcp_config.json, mcp_configuration.json, mcp.json",Risk of inconsistent behavior; consolidate to one canonical config
+Logs,watchdog_service.log and many discord_bot_*.log files; large sizes (MBs),No rotation; storage and ingestion issues; add rotation and ingestion to Loki or filebeat
+Empty / placeholder,watchtower_sync.py is zero bytes,Remove or restore from source control; avoid confusion
+Resource pressure,Host CPU and RAM reported ~97%,Investigate top processes; avoid heavy imports until resolved

@@ -1,0 +1,19 @@
+﻿Plan,Price,Seats,Model Access,Key Features,Best For
+Standard,$39 one‑time,1 seat,BYO‑API only,"• Local/self‑hosted
+• Unlimited chats
+• Custom prompts
+• Local history
+• No hosted models","Single‑user, API‑only workflows"
+Extended,$79 one‑time,1 seat,BYO‑API + Hosted Models,"Everything in Standard plus:
+• Access to TypingMind hosted models
+• Faster setup (no API key required)
+• Cloud sync",Users who want hosted models without subscription
+Premium,$129 one‑time,1 seat,BYO‑API + Hosted Models,"Everything in Extended plus:
+• Priority compute
+• Premium hosted models
+• Early feature access
+• Higher rate limits",Power users needing maximum performance
+Bulk License,$199+ one‑time (varies by seat count),5–100+ seats,BYO‑API + Hosted Models,"• All Premium features
+• Centralized license management
+• Team deployment support
+• Volume pricing","Teams, orgs, labs, classrooms"

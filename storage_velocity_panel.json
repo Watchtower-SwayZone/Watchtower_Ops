@@ -1,0 +1,26 @@
+﻿{
+  "title": "Storage Velocity: Portable Archive (D:)",
+  "type": "timeseries",
+  "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+  "targets": [
+    {
+      "query": "from(bucket: \"watchtower\") |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r[\"_measurement\"] == \"disk\") |> filter(fn: (r) => r[\"device\"] == \"D:\") |> filter(fn: (r) => r[\"_field\"] == \"used_percent\") |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false) |> yield(name: \"usage_percent\")",
+      "refId": "A"
+    }
+  ],
+  "fieldConfig": {
+    "defaults": {
+      "unit": "percent",
+      "min": 0,
+      "max": 100,
+      "thresholds": {
+        "mode": "absolute",
+        "steps": [
+          { "color": "green", "value": null },
+          { "color": "yellow", "value": 75 },
+          { "color": "red", "value": 90 }
+        ]
+      }
+    }
+  }
+}

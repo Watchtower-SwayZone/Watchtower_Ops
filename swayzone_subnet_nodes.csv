@@ -1,0 +1,22 @@
+ip,name,category,status,last_octet
+192.168.68.1,Deco_XE75_Gateway,Core Infrastructure,Clear,1
+192.168.68.107,host.docker.internal,Core Infrastructure,Clear,107
+192.168.68.102,Samsung_SmartTV_Bedroom,Mobile & HUD Edge,Clear,102
+192.168.68.104,Xbox_Series_S,Mobile & HUD Edge,Clear,104
+192.168.68.109,S25_Edge_Commander,Mobile & HUD Edge,Clear,109
+192.168.68.113,Samsung_SmartMonitor,Mobile & HUD Edge,Clear,113
+192.168.68.100,Deco_Satellite_East,Unmapped Leftovers,Clear,100
+192.168.68.101,Deco_Satellite_West,Unmapped Leftovers,Clear,101
+192.168.68.103,Lance_iPad_Pro,Unmapped Leftovers,Clear,103
+192.168.68.105,Thermostat_Nest,Unmapped Leftovers,Clear,105
+192.168.68.116,Desktop_Commander_VM,Unmapped Leftovers,Clear,116
+192.168.68.117,Synology_DS920_NAS,Unmapped Leftovers,Clear,117
+192.168.68.118,Sonos_Speaker_Living,Unmapped Leftovers,Clear,118
+192.168.68.119,Hue_Bridge_Lobby,Unmapped Leftovers,Clear,119
+192.168.68.120,PiHole_DNS_Primary,Unmapped Leftovers,Clear,120
+192.168.68.125,Prusa_Mk4_Printer,Unmapped Leftovers,Clear,125
+192.168.68.128,MacBook_Pro_Aux,Unmapped Leftovers,Clear,128
+192.168.68.247,Guest_Phone_01,Unmapped Leftovers,Clear,247
+192.168.68.248,Guest_Phone_02,Unmapped Leftovers,Clear,248
+192.168.68.249,Ring_Doorbell_Cam,Unmapped Leftovers,Clear,249
+192.168.68.250,Chamberlain_MyQ_Bridge,Unmapped Leftovers,Clear,250

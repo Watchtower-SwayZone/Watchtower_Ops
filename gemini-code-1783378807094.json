@@ -1,0 +1,15 @@
+// [ENVIRONMENT: TypingMind C2 Dashboard (http://192.168.8.241:8080)]
+// Once connected to the MCP endpoint (http://192.168.8.241:50880), 
+// click Edit Servers and input this configuration:
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "D:\\Watchtower_Ops"
+      ]
+    }
+  }
+}
