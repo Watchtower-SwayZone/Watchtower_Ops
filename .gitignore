@@ -163,3 +163,5 @@ __pycache__/
 rslashsc/*.pdf
 
 docs/Notebook Swayzone_sources-sammon.md
+
+docs/*sammon*
