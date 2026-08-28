@@ -165,3 +165,8 @@ rslashsc/*.pdf
 docs/Notebook Swayzone_sources-sammon.md
 
 docs/*sammon*
+
+# Dev Agent Local State & Dump Files
+.devin/
+*[!] DUMPING*
+TypingMind*
