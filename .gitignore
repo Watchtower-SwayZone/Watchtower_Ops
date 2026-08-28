@@ -170,3 +170,9 @@ docs/*sammon*
 .devin/
 *[!] DUMPING*
 TypingMind*
+
+chrome-devtools-mcp/
+
+cockpit_compiler/
+
+dashboard-prototype/
