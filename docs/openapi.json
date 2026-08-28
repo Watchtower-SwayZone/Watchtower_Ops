@@ -1,0 +1,18 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Watchtower C2 API",
+    "version": "1.0.0",
+    "description": "Exocortex telemetry and OSINT ingestion gateway."
+  },
+  "servers": [ { "url": "http://192.168.68.110:8081" } ],
+  "paths": {
+    "/api/telemetry": {
+      "get": {
+        "summary": "Get System Health",
+        "operationId": "getTelemetry",
+        "responses": { "200": { "description": "System Status" } }
+      }
+    }
+  }
+}

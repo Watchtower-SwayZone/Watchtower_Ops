@@ -91,3 +91,75 @@ Dossiers/
 *.img
 .venv/
 __pycache__/
+
+# --- SwayZone Local Operational Exclusions ---
+*.txt
+*.html
+*.csv
+*.crdownload
+*.exe
+*.mp4
+*.m4a
+
+# Local Storage & Big Data
+/Models/
+/Ollama_Storage/
+/WSL_Storage/
+/postgres_data/
+/influxdb_data/
+/.venv_v4/
+/Takeout/
+/Screenshots/
+/Media/
+/Blobs/
+/Bin/
+
+# Backups & Private Archives
+/pam_archive/
+/cockpit_backups/
+/cockpit_logs/
+/cockpit_queue/
+/Cleeman1989 Dropbox/
+/My Drive/
+/SwayZone Command Center_ Project Exo Operator Manual_*/
+/TypingMind _files/
+/Watchtower C2_files/
+/Mesh Synchronization Protocol Execution - Google Gemini_files/
+
+# Temporary & Runtime
+/swayzone_pm2_sentinel_state.json
+/telemetry_pm2_sentinel_run_log.txt
+
+# Local Research, OSINT & Secondary Tooling Archives
+/Coral_Env/
+/FreeStuffNotebookLm/
+/MangoMiniRouter-Info/
+/NS/
+/Payloads/
+/PhoneNumber-OSINT/
+/Playbooks/
+/Procurement_Rig_2026/
+/Random/
+/Repositories/
+/Tactical_Wiki/
+/TypingMind_C2/
+/Ultimate Source/
+/Watchtower-SwayZone.github.io/
+/samsung_sources/
+/tizen-studio/
+/fastestvpn_ovpn/
+/dashboard-prototype-old/
+/[!] DUMPING*
+
+# Heavy Documents, Binaries & Archives
+*.zip
+*.pdf
+*.xlsx
+*.tar.gz
+/nginx/bin/
+/logs/archive/
+/manifests/registry.ollama.ai/
+
+rslashsc/*.pdf
+
+docs/Notebook Swayzone_sources-sammon.md
