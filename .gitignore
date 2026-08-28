@@ -1,4 +1,4 @@
-# Environment & Secrets
+﻿# Environment & Secrets
 .env
 .env.local
 .env.*.local
@@ -171,8 +171,13 @@ docs/*sammon*
 *[!] DUMPING*
 TypingMind*
 
-chrome-devtools-mcp/
 
 cockpit_compiler/
 
 dashboard-prototype/
+WSL_Storage/
+Ollama_Storage/
+Takeout/
+blobs/
+tizen-studio/
+*.vhdx
